@@ -1,0 +1,114 @@
+.integration-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.integration-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.connect-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 220px;
+  padding: 12px 24px;
+  border: 1.5px solid #1a1a1a;
+  background: #fff;
+  color: #1a1a1a;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  letter-spacing: 0.3px;
+}
+
+.connect-button:hover:not(:disabled) {
+  background: #1a1a1a;
+  color: #fff;
+  border-color: #1a1a1a;
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.15);
+  transform: translateY(-2px);
+}
+
+.connect-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.connect-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.connect-button.connected {
+  background: #f5f5f5;
+  color: #666;
+  border-color: #ccc;
+  cursor: default;
+  pointer-events: none;
+}
+
+.connect-button.connected:hover {
+  background: #f5f5f5;
+  box-shadow: none;
+  transform: none;
+}
+
+.spinner-small {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.status-badge {
+  font-size: 0.85rem;
+  color: #333;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.error-box {
+  padding: 12px 14px;
+  background: #fff3f3;
+  border: 1px solid #ffcccc;
+  border-left: 3px solid #ff3333;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: #c33;
+}
+
+.error-title {
+  font-weight: 600;
+  color: #933;
+}
+
+@media (max-width: 600px) {
+  .connect-button {
+    width: 100%;
+    min-width: auto;
+  }
+}
